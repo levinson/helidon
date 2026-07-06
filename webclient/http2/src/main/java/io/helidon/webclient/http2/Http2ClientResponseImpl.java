@@ -20,6 +20,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.UncheckedIOException;
 import java.time.Duration;
+import java.util.Objects;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
@@ -132,6 +133,17 @@ class Http2ClientResponseImpl implements Http2ClientResponse {
                 maxBufferedEntitySize);
     }
 
+    @Override
+    public InputStream inputStream() {
+        this.entityRequested = true;
+
+        if (inputStream == null) {
+            return InputStream.nullInputStream();
+        }
+
+        return new ResponseInputStream(inputStream, this::close);
+    }
+
     Http2ClientStream stream() {
         return (Http2ClientStream) stream;
     }
@@ -161,6 +173,55 @@ class Http2ClientResponseImpl implements Http2ClientResponse {
         if (!closed.getAndSet(true)) {
             complete.complete(null);
             closeResponseRunnable.run();
+        }
+    }
+
+    private static final class ResponseInputStream extends InputStream {
+        private final InputStream delegate;
+        private final Runnable closeResponseRunnable;
+        private boolean closed;
+
+        private ResponseInputStream(InputStream delegate, Runnable closeResponseRunnable) {
+            this.delegate = delegate;
+            this.closeResponseRunnable = closeResponseRunnable;
+        }
+
+        @Override
+        public int read() throws IOException {
+            return completeOnEnd(delegate.read());
+        }
+
+        @Override
+        public int read(byte[] bytes, int offset, int length) throws IOException {
+            Objects.checkFromIndexSize(offset, length, bytes.length);
+            if (length == 0) {
+                return 0;
+            }
+            return completeOnEnd(delegate.read(bytes, offset, length));
+        }
+
+        @Override
+        public int available() throws IOException {
+            return delegate.available();
+        }
+
+        @Override
+        public void close() throws IOException {
+            if (!closed) {
+                closed = true;
+                try {
+                    delegate.close();
+                } finally {
+                    closeResponseRunnable.run();
+                }
+            }
+        }
+
+        private int completeOnEnd(int read) throws IOException {
+            if (read == -1) {
+                close();
+            }
+            return read;
         }
     }
 }
