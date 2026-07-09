@@ -25,6 +25,7 @@
     </parent>
 
     <artifactId>helidon-webclient-http2</artifactId>
+    <version>4.4.1-local-ocir.1</version>
     <name>Helidon WebClient HTTP/2</name>
 
     <properties>
