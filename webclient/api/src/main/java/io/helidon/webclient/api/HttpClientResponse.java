@@ -35,7 +35,9 @@ public interface HttpClientResponse extends AutoCloseable, ClientResponseBase {
 
     /**
      * Entity input stream.
-     * This is a shortcut to {@link #entity()} and {@link io.helidon.http.media.ReadableEntity#inputStream()}.
+     * The default implementation is a shortcut to {@link #entity()} and
+     * {@link io.helidon.http.media.ReadableEntity#inputStream()}. Implementations may provide a direct stream with
+     * equivalent response lifecycle behavior.
      *
      * @return input stream
      */
