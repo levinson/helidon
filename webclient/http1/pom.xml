@@ -25,17 +25,38 @@
     </parent>
 
     <artifactId>helidon-webclient-http1</artifactId>
-    <version>4.4.1-local-ocir.1</version>
+    <version>4.4.1-local-ocir.2</version>
     <name>Helidon WebClient HTTP/1.1</name>
 
     <properties>
         <spotbugs.exclude>etc/spotbugs/exclude.xml</spotbugs.exclude>
     </properties>
 
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>io.helidon.common</groupId>
+                <artifactId>helidon-common-buffers</artifactId>
+                <version>4.4.1-local-ocir.2</version>
+            </dependency>
+            <dependency>
+                <groupId>io.helidon.common</groupId>
+                <artifactId>helidon-common-socket</artifactId>
+                <version>4.4.1-local-ocir.2</version>
+            </dependency>
+            <dependency>
+                <groupId>io.helidon.webclient</groupId>
+                <artifactId>helidon-webclient-api</artifactId>
+                <version>4.4.1-local-ocir.2</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
     <dependencies>
         <dependency>
             <groupId>io.helidon.webclient</groupId>
             <artifactId>helidon-webclient-api</artifactId>
+            <version>4.4.1-local-ocir.2</version>
         </dependency>
         <dependency>
             <groupId>io.helidon.http</groupId>
@@ -44,6 +65,7 @@
         <dependency>
             <groupId>io.helidon.common</groupId>
             <artifactId>helidon-common-socket</artifactId>
+            <version>4.4.1-local-ocir.2</version>
         </dependency>
         <dependency>
             <groupId>io.helidon.common</groupId>

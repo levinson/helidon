@@ -26,7 +26,18 @@
         <version>4.4.1</version>
     </parent>
     <artifactId>helidon-common-socket</artifactId>
+    <version>4.4.1-local-ocir.2</version>
     <name>Helidon Common Socket</name>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>io.helidon.common</groupId>
+                <artifactId>helidon-common-buffers</artifactId>
+                <version>4.4.1-local-ocir.2</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
 
     <dependencies>
         <dependency>
@@ -36,6 +47,7 @@
         <dependency>
             <groupId>io.helidon.common</groupId>
             <artifactId>helidon-common-buffers</artifactId>
+            <version>4.4.1-local-ocir.2</version>
         </dependency>
         <dependency>
             <groupId>io.helidon.common</groupId>

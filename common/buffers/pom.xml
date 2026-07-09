@@ -26,6 +26,7 @@
         <version>4.4.1</version>
     </parent>
     <artifactId>helidon-common-buffers</artifactId>
+    <version>4.4.1-local-ocir.2</version>
     <name>Helidon Common Buffers</name>
 
     <dependencies>
