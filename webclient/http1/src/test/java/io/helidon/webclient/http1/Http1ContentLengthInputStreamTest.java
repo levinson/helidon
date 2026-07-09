@@ -40,6 +40,25 @@ class Http1ContentLengthInputStreamTest {
     private static final Http1ConnectionListener LISTENER = Http1ConnectionListener.create(List.of());
 
     @Test
+    void zeroLengthEntityIsImmediatelyComplete() {
+        var directCalls = new AtomicInteger();
+        var reader = DataReader.create(
+                () -> null,
+                (bytes, offset, length) -> {
+                    directCalls.incrementAndGet();
+                    return -1;
+                });
+        var completed = new CompletableFuture<WebClientServiceResponse>();
+        var input = new Http1CallChainBase.ContentLengthInputStream(
+                SOCKET, reader, completed, new AtomicReference<>(), 0, LISTENER);
+        byte[] target = new byte[1];
+
+        assertThat(input.read(target, 0, target.length), is(-1));
+        assertThat(directCalls.get(), is(0));
+        assertThat(completed.isDone(), is(true));
+    }
+
+    @Test
     void bulkReadDoesNotConsumeTheNextResponse() {
         byte[] contentAndNextResponse = {1, 2, 3, 4, 99};
         var source = new ByteArrayInputStream(contentAndNextResponse);

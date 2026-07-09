@@ -66,6 +66,13 @@ class DataReaderTest {
     }
 
     @Test
+    void bulkReadReturnsEndOfInputForExhaustedSupplier() {
+        DataReader dataReader = DataReader.create(() -> null);
+
+        assertThat(dataReader.read(new byte[1], 0, 1), is(-1));
+    }
+
+    @Test
     void testFindNewLineWithLoneCR() {
         // reading N bytes at a time until a new line is found
         // with data containing a lone CR

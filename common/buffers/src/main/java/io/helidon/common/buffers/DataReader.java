@@ -152,7 +152,11 @@ public class DataReader {
             return byteArrayReader.read(bytes, offset, length);
         }
 
-        ensureAvailable();
+        try {
+            ensureAvailable();
+        } catch (InsufficientDataAvailableException e) {
+            return -1;
+        }
         int toRead = Math.min(available(), length);
         return readBuffer(toRead).read(bytes, offset, toRead);
     }

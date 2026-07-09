@@ -415,6 +415,10 @@ abstract class Http1CallChainBase implements WebClientService.Chain {
             if (finished) {
                 return -1;
             }
+            if (remainingLength == 0) {
+                completeEntity();
+                return -1;
+            }
             int maxRemaining = maxRemaining(len);
             int read;
             if (currentBuffer != null && !currentBuffer.consumed()) {

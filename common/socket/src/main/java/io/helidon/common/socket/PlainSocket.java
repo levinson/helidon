@@ -133,6 +133,16 @@ public sealed class PlainSocket implements HelidonSocket permits TlsSocket {
         return buffer.readFrom(inputStream);
     }
 
+    /**
+     * Read bytes directly from the socket input stream into a caller-provided array.
+     *
+     * @param bytes destination array
+     * @param offset destination offset
+     * @param length maximum number of bytes to read
+     * @return number of bytes read, or {@code -1} at end of input
+     * @throws IndexOutOfBoundsException if the offset or length is outside the destination array
+     * @throws UncheckedIOException if the socket read fails
+     */
     public int read(byte[] bytes, int offset, int length) {
         try {
             return inputStream.read(bytes, offset, length);
